@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package oracle.v1;
+
+option go_package = "github.com/username/defi-price-oracle/proto;proto";
+
+// OracleService exposes aggregated price data to internal consumers.
+service OracleService {
+  // GetPrice returns the latest cached aggregated price for a trading pair.
+  rpc GetPrice(GetPriceRequest) returns (GetPriceResponse);
+  // UpdatePrice triggers an immediate price refresh for a pair (admin use).
+  rpc UpdatePrice(UpdatePriceRequest) returns (UpdatePriceResponse);
+}
+
+message GetPriceRequest {
+  // pair is the trading pair, e.g. "BTC/USDT".
+  string pair = 1;
+}
+
+message GetPriceResponse {
+  string pair       = 1;
+  double price      = 2;
+  int32  sources    = 3;
+  double deviation  = 4; // standard deviation as a percentage
+}
+
+message UpdatePriceRequest {
+  string pair = 1;
+}
+
+message UpdatePriceResponse {
+  bool   success = 1;
+  string message = 2;
+}
